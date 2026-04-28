@@ -1,0 +1,123 @@
+<ion-content class="page">
+
+  <div *ngIf="phase === 'idle'" class="screen screen--idle">
+    <div class="idle-dots">
+      <span class="idle-dot" style="background:#FF3B5C"></span>
+      <span class="idle-dot" style="background:#3BFF8A"></span>
+      <span class="idle-dot" style="background:#3BB5FF"></span>
+      <span class="idle-dot" style="background:#FFE03B"></span>
+    </div>
+    <h1 class="idle-title">
+      GUESS THE<br>
+      <span class="idle-accent">COLOR</span><br>
+      CHALLENGE
+    </h1>
+    <p class="idle-hs" *ngIf="highScore > 0">BEST SCORE: {{ highScore }}</p>
+    <ion-button expand="block" class="btn-primary" (click)="startGame()">
+      START
+    </ion-button>
+  </div>
+
+  <!-- FOCUS NOTICE -->
+
+  <div *ngIf="isFocus" class="screen screen--focus">
+    <div class="focus-box">
+      <p class="focus-word">FOCUS!</p>
+      <p class="focus-count">{{ focusCountdown }}</p>
+    </div>
+  </div>
+
+<!-- //PLAYING + PAUSED -->
+
+  <div *ngIf="isInGame" class="screen screen--game">
+
+    <!-- tombol pause -->
+    <button class="btn-pause" (click)="pauseGame()" *ngIf="isPlaying">II</button>
+    
+    <!-- Header: skor + pause button -->
+    <div class="stats-row">
+      <div class="stat stat--score">
+        <span class="stat-label">SCORE</span>
+        <span class="stat-val">{{ score }}</span>
+      </div>
+      <div class="stat stat--streak">
+        <span class="stat-label">STREAK</span>
+        <span class="stat-val">{{ streak }}x</span>
+      </div>
+    </div>
+
+    <!-- Timer bar -->
+    <div class="timer-track">
+      <div
+        class="timer-fill"
+        [style.width.%]="timerPercent"
+        [style.background]="timerColor"
+        [class.timer-fill--urgent]="timerPercent <= 30"
+      ></div>
+    </div>
+
+    <!-- Soal -->
+    <div class="question-area" *ngIf="question && !isPaused">
+      <p class="question-hint">WHAT COLOR IS THIS TEXT?</p>
+      <p class="stroop-word" [style.color]="question.textColor.hex">
+        {{ question.wordColor.name }}
+      </p>
+    </div>
+
+    <!-- Feedback benar/salah -->
+    <div
+      class="feedback"
+      [class.feedback--correct]="phase === 'correct'"
+      [class.feedback--wrong]="phase === 'wrong' || phase === 'timeout'"
+      [class.feedback--show]="showFeedback && !isPaused"
+    >{{ feedbackMessage }}</div>
+
+    <!-- Jawaban -->
+    <div class="options-grid" *ngIf="question && !isPaused">
+      <button
+        *ngFor="let opt of question.options; trackBy: trackByHex"
+        class="opt-btn"
+        [ngClass]="getOptionClass(opt)"
+        [disabled]="!isPlaying"
+        (click)="selectAnswer(opt)"
+      >
+        {{ opt.name }}
+      </button>
+    </div>
+
+    <!-- Pause overlay -->
+    <div *ngIf="isPaused" class="pause-overlay">
+      <p class="pause-title">PAUSED</p>
+      <ion-button expand="block" class="btn-primary" (click)="resumeGame()">
+        RESUME
+      </ion-button>
+      <button class="btn-back" (click)="resetGame()">quit to menu</button>
+    </div>
+
+  </div>
+
+  <!-- ══════════════════════════════
+       GAME OVER
+  ══════════════════════════════ -->
+  <div *ngIf="isGameOver" class="screen screen--over">
+    <h2 class="over-title">GAME<br>OVER</h2>
+    <p class="new-record" *ngIf="isNewRecord">NEW RECORD!</p>
+    <div class="score-row">
+      <div class="score-card score-card--score">
+        <span class="score-label">SCORE</span>
+        <span class="score-val">{{ score }}</span>
+      </div>
+      <div class="score-card score-card--best">
+        <span class="score-label">BEST</span>
+        <span class="score-val">{{ highScore }}</span>
+      </div>
+    </div>
+    <ion-button expand="block" class="btn-primary" (click)="startGame()">
+      START AGAIN
+    </ion-button>
+    <button class="btn-back" (click)="resetGame()">
+      back to the start page
+    </button>
+  </div>
+
+</ion-content>

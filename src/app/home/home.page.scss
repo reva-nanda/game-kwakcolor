@@ -1,0 +1,471 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+:host {
+  --merah:  #FF3B5C;
+  --hijau:  #3BFF8A;
+  --biru:   #3BB5FF;
+  --kuning: #FFE03B;
+  --hitam:  #1A1A1A;
+  --abu:    #9CA3AF;
+  --border: #E5E7EB;
+  --bg:     #FFF8F0;
+  --putih:  #FFFFFF;
+  --card:   #FFFFFF;
+  --font:   'Press Start 2P', monospace;
+  --radius: 6px;
+}
+
+/* Base */
+.page {
+  --background: var(--bg);
+  --color: var(--hitam);
+}
+
+/* Screen Layout */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 24px;
+  gap: 20px;
+  animation: fadeIn 0.2s ease;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* IDLE */
+.idle-dots {
+  display: flex;
+  gap: 10px;
+}
+
+.idle-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: block;
+}
+
+.idle-title {
+  font-family: var(--font);
+  font-size: 1.1rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--hitam);
+  line-height: 2;
+  margin: 0;
+}
+
+.idle-accent { color: var(--merah); }
+
+.idle-hs {
+  font-family: var(--font);
+  font-size: 0.55rem;
+  color: var(--abu);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+/* FOCUS */
+.screen--focus {
+  background: var(--hitam);
+}
+
+.focus-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.focus-word {
+  font-family: var(--font);
+  font-size: 1.8rem;
+  color: var(--kuning);
+  letter-spacing: 4px;
+  margin: 0;
+  animation: blink 0.6s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.focus-count {
+  font-family: var(--font);
+  font-size: 3rem;
+  color: var(--putih);
+  margin: 0;
+  line-height: 1;
+}
+
+/*GAME SCREEN*/
+
+.screen--game {
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  padding: 24px 16px;
+}
+
+.game-header {
+width: 100%;
+max-width: 360px;
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+}
+
+.btn-pause {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 100;
+  font-family: var(--font);
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  background: var(--hitam);
+  color: var(--kuning);
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+
+  &:active {
+    opacity: 0.7;
+    transform: scale(0.95);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+  }
+}
+
+.pause-title {
+  font-family: var(--font);
+  font-size: 1.2rem;
+  color: var(--putih);
+  letter-spacing: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+.pause-overlay {
+position: absolute;
+inset: 0;
+background: rgba(0,0,0,0.7);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 16px;
+}
+
+/* Stats */
+
+.stats-row {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.stat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--radius);
+  padding: 14px 10px;
+
+  &--score  { background: var(--biru); }
+  &--streak { background: var(--kuning); }
+}
+
+.stat-label {
+  font-family: var(--font);
+  font-size: 0.45rem;
+  letter-spacing: 2px;
+  color: var(--hitam);
+}
+
+.stat-val {
+  font-family: var(--font);
+  font-size: 1.4rem;
+  color: var(--hitam);
+  line-height: 1;
+}
+
+.stat,
+.score-card,
+.opt-btn {
+box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+}
+
+.opt-btn:active {
+box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+}
+
+/* Timer */
+.timer-track {
+  width: 100%;
+  max-width: 360px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.timer-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.05s linear, background 0.4s ease;
+}
+
+.timer-fill--urgent {
+animation: pulse 0.6s infinite;
+}
+
+@keyframes pulse {
+0% { opacity: 1; }
+50% { opacity: 0.6; }
+100% { opacity: 1; }
+}
+
+/* Question */
+.question-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  margin-top: 10px;
+}
+
+.question-hint {
+  font-family: var(--font);
+  font-size: 0.45rem;
+  letter-spacing: 2px;
+  color: var(--abu);
+  margin: 0;
+  text-align: center;
+}
+
+.stroop-word {
+  font-family: var(--font);
+  font-size: 2rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0;
+  margin-top: 4px;
+  line-height: 1.4;
+  transition: color 0.1s ease;
+  animation: wordIn 0.15s ease;
+}
+
+@keyframes wordIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+/* Feedback */
+.feedback {
+  font-family: var(--font);
+  height: 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 360px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+
+  &--show { opacity: 1; }
+
+  &--correct {
+    background: var(--hijau);
+    color: var(--hitam);
+  }
+
+  &--wrong {
+    background: var(--merah);
+    color: var(--putih);
+    animation: goyang 0.3s ease;
+  }
+}
+
+@keyframes goyang {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-6px); }
+  75%       { transform: translateX(6px); }
+}
+
+/* Options */
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+  max-width: 360px;
+  margin-top: 10px;
+}
+
+.opt-btn {
+  font-family: var(--font);
+  padding: 18px 10px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--hitam);
+  cursor: pointer;
+  transition: all 0.12s ease;
+  text-align: center;
+
+  &:not(:disabled):hover {
+    border-color: var(--hitam);
+    background: var(--bg);
+    transform: translateY(-2px);
+  }
+
+  &:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  &:disabled { cursor: default; }
+
+  &.opt--correct {
+    border-color: var(--hijau);
+    background: var(--hijau);
+    color: var(--hitam);
+    animation: lompat 0.25s ease;
+  }
+
+  &.opt--wrong {
+    border-color: var(--merah);
+    background: var(--merah);
+    color: var(--putih);
+  }
+
+  &.opt--reveal {
+    border-color: var(--hijau);
+    color: var(--hitam);
+    opacity: 0.7;
+  }
+
+  &.opt--dim {
+    opacity: 0.2;
+  }
+}
+
+@keyframes lompat {
+  0%   { transform: scale(0.95); }
+  60%  { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* GAME OVER */
+.screen--over { gap: 20px; }
+
+.over-title {
+  font-family: var(--font);
+  font-size: 1.6rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--hitam);
+  line-height: 1.8;
+  margin: 0;
+}
+
+.new-record {
+  font-family: var(--font);
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--merah);
+  margin: 0;
+  animation: blink 0.8s step-end infinite;
+}
+
+.score-row {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.score-card {
+  flex: 1;
+  border-radius: var(--radius);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+
+  &--score { background: var(--biru); }
+  &--best  { background: var(--kuning); }
+}
+
+.score-label {
+  font-family: var(--font);
+  font-size: 0.45rem;
+  letter-spacing: 2px;
+  color: var(--hitam);
+}
+
+.score-val {
+  font-family: var(--font);
+  font-size: 2.2rem;
+  color: var(--hitam);
+  line-height: 1;
+}
+
+/* Tombol */
+.btn-primary {
+  width: 100%;
+  max-width: 340px;
+  --border-radius: 6px;
+  --background: var(--hitam);
+  --color: var(--kuning);
+  --box-shadow: none;
+  font-family: var(--font);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+}
+
+.btn-back {
+  font-family: var(--font);
+  background: none;
+  border: none;
+  color: var(--abu);
+  font-size: 0.45rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 4px;
+}
+
+/* Responsive */
+@media (min-width: 480px) {
+  .stroop-word { font-size: 2.6rem; }
+  .stat-val    { font-size: 1.6rem; }
+}
