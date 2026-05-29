@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'TebakWarna',
+  appId: 'com.reva.kwacolor',
+  appName: 'kwacolor',
   webDir: 'www'
 };
 

@@ -75,7 +75,18 @@
 
 /* FOCUS */
 .screen--focus {
-  background: var(--hitam);
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Override background ion-content saat focus */
+:host-context(.focus-active) ion-content {
+  --background: var(--hitam);
 }
 
 .focus-box {
@@ -107,24 +118,37 @@
   line-height: 1;
 }
 
-/*GAME SCREEN*/
-
+/* GAME SCREEN */
 .screen--game {
-  height: 100vh;
-
+  min-height: 100vh;
+  height: auto;           /* tidak fixed, menyesuaikan konten */
   display: flex;
   flex-direction: column;
-
   align-items: center;
   padding: 24px 16px;
+  justify-content: flex-start;
+  gap: 0;                 /* gap dihandle per elemen di bawah */
+}
+
+/* Spacer fleksibel: mendorong opsi ke bawah secara proporsional */
+.question-area {
+  flex-grow: 1;           /* question area mengisi sisa ruang */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center; /* kata soal selalu di tengah area ini */
+  gap: 12px;
+  padding: 12px 0;
+  width: 100%;
+  min-height: 120px;      /* minimal height supaya tidak terlalu sempit */
 }
 
 .game-header {
-width: 100%;
-max-width: 360px;
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
 .btn-pause {
@@ -160,18 +184,17 @@ align-items: flex-start;
 }
 
 .pause-overlay {
-position: absolute;
-inset: 0;
-background: rgba(0,0,0,0.7);
-display: flex;
-flex-direction: column;
-align-items: center;
-justify-content: center;
-gap: 16px;
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
 }
 
 /* Stats */
-
 .stats-row {
   display: flex;
   gap: 12px;
@@ -209,11 +232,11 @@ gap: 16px;
 .stat,
 .score-card,
 .opt-btn {
-box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
 }
 
 .opt-btn:active {
-box-shadow: 0 2px 0 rgba(0,0,0,0.08);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
 }
 
 /* Timer */
@@ -234,24 +257,16 @@ box-shadow: 0 2px 0 rgba(0,0,0,0.08);
 }
 
 .timer-fill--urgent {
-animation: pulse 0.6s infinite;
+  animation: pulse 0.6s infinite;
 }
 
 @keyframes pulse {
-0% { opacity: 1; }
-50% { opacity: 0.6; }
-100% { opacity: 1; }
+  0%   { opacity: 1; }
+  50%  { opacity: 0.6; }
+  100% { opacity: 1; }
 }
 
-/* Question */
-.question-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0;
-  margin-top: 10px;
-}
+/* Question — sudah dipindah ke dalam .screen--game di atas */
 
 .question-hint {
   font-family: var(--font);
@@ -317,7 +332,6 @@ animation: pulse 0.6s infinite;
 }
 
 /* Options */
-
 .options-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -464,8 +478,115 @@ animation: pulse 0.6s infinite;
   padding: 4px;
 }
 
-/* Responsive */
-@media (min-width: 480px) {
-  .stroop-word { font-size: 2.6rem; }
-  .stat-val    { font-size: 1.6rem; }
+/* ═══════════════════════════════════════════════════
+   RESPONSIVE — tambahan untuk lolos Google Play
+   Semua ukuran layar Android/iOS ditangani di sini
+═══════════════════════════════════════════════════ */
+
+/* HP kecil: < 360px (Galaxy A lama, Redmi entry level) */
+@media (max-width: 359px) {
+  .screen           { padding: 20px 14px; gap: 12px; }
+  .screen--game     { padding: 16px 12px; }
+  .idle-title       { font-size: 0.75rem; line-height: 1.8; }
+  .stroop-word      { font-size: 1.3rem; letter-spacing: 2px; }
+  .stat-val         { font-size: 1rem; }
+  .stat-label       { font-size: 0.35rem; }
+  .stat             { padding: 10px 8px; }
+  .score-val        { font-size: 1.6rem; }
+  .opt-btn          { font-size: 0.5rem; padding: 14px 6px; }
+  .focus-word       { font-size: 1.3rem; }
+  .focus-count      { font-size: 2rem; }
+  .over-title       { font-size: 1.1rem; }
+  .feedback         { font-size: 0.4rem; }
+  .options-grid     { gap: 8px; }
+  .stats-row        { gap: 8px; }
+  .btn-pause        { top: 10px; right: 12px; padding: 6px 10px; font-size: 0.5rem; }
+}
+
+/* HP normal: 360px - 479px (mayoritas Android) */
+@media (min-width: 360px) and (max-width: 479px) {
+  .idle-title       { font-size: 0.95rem; }
+  .stroop-word      { font-size: 1.7rem; letter-spacing: 3px; }
+  .stat-val         { font-size: 1.2rem; }
+  .score-val        { font-size: 1.9rem; }
+  .opt-btn          { font-size: 0.58rem; padding: 16px 8px; }
+  .focus-word       { font-size: 1.5rem; }
+  .focus-count      { font-size: 2.5rem; }
+  .over-title       { font-size: 1.3rem; }
+}
+
+/* HP besar / phablet: 480px - 599px */
+@media (min-width: 480px) and (max-width: 599px) {
+  .stroop-word      { font-size: 2.4rem; letter-spacing: 5px; }
+  .stat-val         { font-size: 1.5rem; }
+  .score-val        { font-size: 2rem; }
+  .opt-btn          { font-size: 0.65rem; padding: 18px 10px; }
+  .idle-title       { font-size: 1.1rem; }
+}
+
+/* Tablet: 600px ke atas */
+@media (min-width: 600px) {
+  .screen           { max-width: 500px; padding: 40px 32px; }
+  .screen--game     { padding: 40px 24px; }
+  .stroop-word      { font-size: 3rem; letter-spacing: 6px; }
+  .stat-val         { font-size: 1.8rem; }
+  .stat-label       { font-size: 0.5rem; }
+  .score-val        { font-size: 2.6rem; }
+  .opt-btn          { font-size: 0.75rem; padding: 22px 12px; }
+  .idle-title       { font-size: 1.3rem; }
+  .focus-word       { font-size: 2.2rem; }
+  .focus-count      { font-size: 3.5rem; }
+  .over-title       { font-size: 1.8rem; }
+  .stats-row        { max-width: 460px; }
+  .options-grid     { max-width: 460px; gap: 14px; }
+  .timer-track      { max-width: 460px; height: 8px; }
+  .feedback         { max-width: 460px; font-size: 0.65rem; }
+  .score-row        { max-width: 440px; }
+  .btn-primary      { max-width: 440px; }
+  .btn-pause        { top: 20px; right: 28px; padding: 10px 16px; }
+}
+
+/* Landscape mode — layar miring */
+@media (max-height: 500px) and (orientation: landscape) {
+  .screen {
+    min-height: 100vh;
+    padding: 10px 24px;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .screen--game {
+    padding: 10px 16px;
+    flex-direction: row;        /* landscape: susun horizontal */
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-content: flex-start;
+    gap: 8px;
+  }
+  .stats-row {
+    width: 100%;
+    max-width: 100%;
+  }
+  .timer-track {
+    width: 100%;
+    max-width: 100%;
+  }
+  .question-area {
+    flex-grow: 0;
+    min-height: 80px;
+    padding: 4px 0;
+    gap: 6px;
+    width: 100%;
+  }
+  .stroop-word      { font-size: 1.4rem; padding: 4px 0; }
+  .stat             { padding: 8px 10px; }
+  .stat-val         { font-size: 1rem; }
+  .opt-btn          { padding: 10px 8px; }
+  .options-grid     { margin-top: 0; gap: 8px; width: 100%; max-width: 100%; }
+  .focus-word       { font-size: 1.2rem; }
+  .focus-count      { font-size: 2rem; }
+  .over-title       { font-size: 1rem; line-height: 1.5; }
+  .score-val        { font-size: 1.5rem; }
+  .score-card       { padding: 10px 12px; }
+  .btn-pause        { top: 8px; right: 12px; }
+  .feedback         { width: 100%; max-width: 100%; }
 }

@@ -1,4 +1,4 @@
-<ion-content class="page">
+<ion-content class="page" [style.--background]="isFocus ? '#1A1A1A' : '#FFF8F0'">
 
   <div *ngIf="phase === 'idle'" class="screen screen--idle">
     <div class="idle-dots">
@@ -18,23 +18,21 @@
     </ion-button>
   </div>
 
-  <!-- FOCUS NOTICE -->
-
-  <div *ngIf="isFocus" class="screen screen--focus">
+  <!-- FOCUS NOTICE — class "screen" dihapus supaya tidak kena max-width 420px -->
+  <div *ngIf="isFocus" class="screen--focus">
     <div class="focus-box">
       <p class="focus-word">FOCUS!</p>
       <p class="focus-count">{{ focusCountdown }}</p>
     </div>
   </div>
 
-<!-- //PLAYING + PAUSED -->
-
+  <!-- PLAYING + PAUSED -->
   <div *ngIf="isInGame" class="screen screen--game">
 
     <!-- tombol pause -->
     <button class="btn-pause" (click)="pauseGame()" *ngIf="isPlaying">II</button>
-    
-    <!-- Header: skor + pause button -->
+
+    <!-- Stats -->
     <div class="stats-row">
       <div class="stat stat--score">
         <span class="stat-label">SCORE</span>
@@ -96,9 +94,7 @@
 
   </div>
 
-  <!-- ══════════════════════════════
-       GAME OVER
-  ══════════════════════════════ -->
+  <!-- GAME OVER -->
   <div *ngIf="isGameOver" class="screen screen--over">
     <h2 class="over-title">GAME<br>OVER</h2>
     <p class="new-record" *ngIf="isNewRecord">NEW RECORD!</p>
