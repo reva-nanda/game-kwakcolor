@@ -121,27 +121,28 @@
 /* GAME SCREEN */
 .screen--game {
   min-height: 100vh;
-  height: auto;           /* tidak fixed, menyesuaikan konten */
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 16px;
-  justify-content: flex-start;
-  gap: 0;                 /* gap dihandle per elemen di bawah */
+  justify-content: center;
+  padding: 80px 16px 24px; 
+  gap: 12px;
 }
 
-/* Spacer fleksibel: mendorong opsi ke bawah secara proporsional */
 .question-area {
-  flex-grow: 1;           /* question area mengisi sisa ruang */
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center; /* kata soal selalu di tengah area ini */
-  gap: 12px;
+  justify-content: center;
+  gap: 8px;
   padding: 12px 0;
   width: 100%;
-  min-height: 120px;      /* minimal height supaya tidak terlalu sempit */
+  min-height: 80px;
+  flex-grow: 0;
+  flex-shrink: 0;
 }
+
 
 .game-header {
   width: 100%;
@@ -153,27 +154,29 @@
 
 .btn-pause {
   position: fixed;
-  top: 16px;
-  right: 20px;
+  top: 14px;
+  right: 16px; /* jarak dari tepi kanan */
   z-index: 100;
   font-family: var(--font);
-  font-size: 0.6rem;
+  font-size: 0.7rem; /* sedikit lebih besar */
   letter-spacing: 2px;
   background: var(--hitam);
   color: var(--kuning);
   border: none;
   border-radius: var(--radius);
-  padding: 8px 12px;
+  padding: 10px 18px; /* lebih lega */
+  min-width: 52px;
+  min-height: 38px; /* tap target minimal 44dp Google guideline */
   cursor: pointer;
   transition: opacity 0.15s ease;
-  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
-
+  box-shadow: 0 4px 0 rgba(0,0,0,0.3);
   &:active {
-    opacity: 0.7;
-    transform: scale(0.95);
-    box-shadow: 0 2px 0 rgba(0,0,0,0.2);
-  }
+  opacity: 0.7;
+  transform: scale(0.95);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+ }
 }
+
 
 .pause-title {
   font-family: var(--font);
@@ -194,25 +197,48 @@
   gap: 16px;
 }
 
-/* Stats */
+   STATS
+
+.game-header {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
 .stats-row {
   display: flex;
   gap: 12px;
   width: 100%;
   max-width: 360px;
+  margin-bottom: 2px;
 }
+
 
 .stat {
   flex: 1;
+  min-width: 0;
+  height: 90px;
+
   display: flex;
   flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
-  border-radius: var(--radius);
-  padding: 14px 10px;
 
-  &--score  { background: var(--biru); }
-  &--streak { background: var(--kuning); }
+  border-radius: var(--radius);
+  padding: 12px 8px;
+
+  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
+}
+
+.stat--score {
+  background: var(--biru);
+}
+
+.stat--streak {
+  background: var(--kuning);
 }
 
 .stat-label {
@@ -220,6 +246,7 @@
   font-size: 0.45rem;
   letter-spacing: 2px;
   color: var(--hitam);
+  margin-bottom: 8px;
 }
 
 .stat-val {
@@ -227,16 +254,6 @@
   font-size: 1.4rem;
   color: var(--hitam);
   line-height: 1;
-}
-
-.stat,
-.score-card,
-.opt-btn {
-  box-shadow: 0 4px 0 rgba(0,0,0,0.08);
-}
-
-.opt-btn:active {
-  box-shadow: 0 2px 0 rgba(0,0,0,0.08);
 }
 
 /* Timer */
@@ -247,7 +264,7 @@
   background: var(--border);
   border-radius: 3px;
   overflow: hidden;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .timer-fill {
@@ -276,6 +293,19 @@
   margin: 0;
   text-align: center;
 }
+
+.question-area {
+  flex-grow: 0; /* INI KUNCI: tidak makan ruang berlebih */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0;
+  width: 100%;
+  min-height: 90px;
+}
+
 
 .stroop-word {
   font-family: var(--font);
@@ -338,8 +368,10 @@
   gap: 10px;
   width: 100%;
   max-width: 360px;
-  margin-top: 10px;
+  margin-top: 4px; 
 }
+
+
 
 .opt-btn {
   font-family: var(--font);
@@ -455,16 +487,12 @@
 
 /* Tombol */
 .btn-primary {
+  --padding-top: 10px;
+  --padding-bottom: 10px;
+  font-size: 0.55rem;
+  max-width: 280px;
   width: 100%;
-  max-width: 340px;
-  --border-radius: 6px;
-  --background: var(--hitam);
-  --color: var(--kuning);
-  --box-shadow: none;
-  font-family: var(--font);
-  font-size: 0.65rem;
-  letter-spacing: 2px;
-}
+ }
 
 .btn-back {
   font-family: var(--font);
@@ -547,46 +575,64 @@
 }
 
 /* Landscape mode — layar miring */
-@media (max-height: 500px) and (orientation: landscape) {
-  .screen {
+  @media (max-height: 500px) and (orientation: landscape) {
+
+  .screen--idle,
+  .screen--over {
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center; 
+    padding: 12px 24px;
+    gap: 10px;
     min-height: 100vh;
-    padding: 10px 24px;
+  }
+  .idle-title {
+    font-size: 0.75rem;
+    line-height: 1.8;
+  }
+  .idle-dots {
     gap: 8px;
-    justify-content: flex-start;
+  }
+  .idle-dot {
+    width: 10px;
+    height: 10px;
+  }
+  .idle-hs {
+    font-size: 0.45rem;
   }
   .screen--game {
-    padding: 10px 16px;
-    flex-direction: row;        /* landscape: susun horizontal */
-    flex-wrap: wrap;
-    align-items: flex-start;
-    align-content: flex-start;
-    gap: 8px;
-  }
-  .stats-row {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    padding: 8px 40px;
+    gap: 6px;
+    min-height: 100vh;
+ }
+    .stats-row,
+    .timer-track,
+    .options-grid,
+    .feedback {
     width: 100%;
-    max-width: 100%;
-  }
-  .timer-track {
-    width: 100%;
-    max-width: 100%;
+    max-width: 480px; /* lebih lebar di landscape */
   }
   .question-area {
     flex-grow: 0;
-    min-height: 80px;
+    min-height: 60px;
     padding: 4px 0;
-    gap: 6px;
+    gap: 4px;
     width: 100%;
-  }
-  .stroop-word      { font-size: 1.4rem; padding: 4px 0; }
-  .stat             { padding: 8px 10px; }
-  .stat-val         { font-size: 1rem; }
-  .opt-btn          { padding: 10px 8px; }
-  .options-grid     { margin-top: 0; gap: 8px; width: 100%; max-width: 100%; }
-  .focus-word       { font-size: 1.2rem; }
-  .focus-count      { font-size: 2rem; }
-  .over-title       { font-size: 1rem; line-height: 1.5; }
-  .score-val        { font-size: 1.5rem; }
-  .score-card       { padding: 10px 12px; }
-  .btn-pause        { top: 8px; right: 12px; }
-  .feedback         { width: 100%; max-width: 100%; }
+    max-width: 480px;
+ }
+  .stroop-word { font-size: 1.5rem; }
+  .stat { padding: 8px 10px; }
+  .stat-val { font-size: 1rem; }
+  .opt-btn { padding: 10px 8px; font-size: 0.55rem; }
+  .options-grid { margin-top: 4px; gap: 8px; }
+  .focus-word { font-size: 1.2rem; }
+  .focus-count { font-size: 2rem; }
+  .over-title { font-size: 1rem; line-height: 1.5; }
+  .score-val { font-size: 1.5rem; }
+  .score-card { padding: 10px 12px; }
+  .btn-pause { top: 8px; right: 14px; padding: 8px 14px; }
+  .feedback { font-size: 0.45rem; }
 }
